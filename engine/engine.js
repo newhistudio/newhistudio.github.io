@@ -129,7 +129,7 @@
     const ctx = cv.getContext("2d"), C = CFG.colors;
     const grd = ctx.createLinearGradient(0, 0, 0, 1350); grd.addColorStop(0, C.cardTop); grd.addColorStop(1, C.cardBottom);
     ctx.fillStyle = grd; ctx.fillRect(0, 0, 1080, 1350);
-    if (CFG.snow) { ctx.fillStyle = "rgba(255,255,255,.55)"; for (let i = 0; i < 70; i++) { ctx.beginPath(); ctx.arc((i * 337) % 1080, (i * 571) % 1350, 3 + (i % 4) * 2, 0, 7); ctx.fill(); } }
+    if (CFG.snow || CFG.cardDots) { ctx.fillStyle = CFG.cardDots || "rgba(255,255,255,.55)"; for (let i = 0; i < 70; i++) { ctx.beginPath(); ctx.arc((i * 337) % 1080, (i * 571) % 1350, 3 + (i % 4) * 2, 0, 7); ctx.fill(); } }
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     ctx.fillStyle = C.accent; ctx.font = "64px Pre"; ctx.fillText(CFG.card.header, 540, 46);
     ctx.fillStyle = "#fff"; ctx.font = "40px Pre"; ctx.fillText(CFG.title, 540, 128);

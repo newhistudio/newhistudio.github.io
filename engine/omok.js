@@ -92,10 +92,21 @@
       ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(-r * .07, r * .22, r * .07, 0, 7); ctx.fill();
     },
     sheep(ctx, r) {   // 새해 양 돌(다음 게임용)
-      ctx.fillStyle = "#fff";
-      for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .5, Math.sin(a) * r * .5, r * .38, 0, 7); ctx.fill(); }
+      for (const [col, rr] of [["#7a6a5a", .45], ["#fff", .38]]) {   // 갈색 테두리 → 흰 털(밝은 판에서도 보이게)
+        ctx.fillStyle = col;
+        for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .5, Math.sin(a) * r * .5, r * rr, 0, 7); ctx.fill(); }
+      }
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, r * .55, 0, 7); ctx.fill();
       ctx.fillStyle = "#3a2a2a"; ctx.beginPath(); ctx.ellipse(0, r * .1, r * .36, r * .44, 0, 0, 7); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-r * .14, 0, r * .07, 0, 7); ctx.arc(r * .14, 0, r * .07, 0, 7); ctx.fill();
+    },
+    pouch(ctx, r) {   // 복주머니
+      ctx.fillStyle = "#c8283a";
+      ctx.beginPath(); ctx.moveTo(-r * .42, -r * .45); ctx.quadraticCurveTo(-r * .95, r * .2, -r * .55, r * .72); ctx.lineTo(r * .55, r * .72); ctx.quadraticCurveTo(r * .95, r * .2, r * .42, -r * .45); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#e14b5a"; ctx.beginPath(); ctx.moveTo(-r * .5, -r * .45); ctx.lineTo(-r * .62, -r * .85); ctx.lineTo(r * .62, -r * .85); ctx.lineTo(r * .5, -r * .45); ctx.fill();
+      ctx.fillStyle = "#ffcf4a"; ctx.fillRect(-r * .5, -r * .5, r, r * .14);
+      ctx.beginPath(); ctx.arc(0, r * .18, r * .26, 0, 7); ctx.fill();
+      ctx.fillStyle = "#c8283a"; ctx.font = `${r * .34}px Pre, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("福", 0, r * .2);
     },
     stone(ctx, r, alt) { ctx.fillStyle = alt ? "#fff" : "#222"; ctx.beginPath(); ctx.arc(0, 0, r * .85, 0, 7); ctx.fill(); },
   };
