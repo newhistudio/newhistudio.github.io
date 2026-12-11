@@ -205,6 +205,25 @@
     }
     if (CFG.fortune) CFG.fortune.setup({ $, startGame, toast, beep });
     show("start");
+    if (params.has("shot")) shot(params.get("shot"));
+  }
+  // 홍보 자료 캡처용(?shot=play | win | lose, b=1991-3-15 생일, m=수, s=초) — 화면을 고정 상태로 만듦
+  function shot(kind) {
+    const b = (params.get("b") || "").split("-").map(Number);
+    if (CFG.fortune && b.length === 3) CFG.fortune.setBirth(b[0], b[1], b[2]);
+    startGame();
+    const P = [[2,4],[3,4],[4,4],[5,4]], A = [[4,3],[5,5],[3,5],[6,3]];
+    P.forEach((c, i) => { game.place(c[0], c[1], 1); game.place(A[i][0], A[i][1], 2); });
+    clearInterval(timer);
+    if (kind === "play") {
+      $("#timebar").style.width = "68%"; $("#timetxt").textContent = "21초";
+      $("#bubble").textContent = (CFG.cheer && CFG.cheer[3]) || "한 줄만 더냥!"; return;
+    }
+    moves = +params.get("m") || 5; startAt = performance.now() - (+params.get("s") || 3.2) * 1000;
+    finish(kind === "win" ? "win" : "lose");
+    const wait = setInterval(() => { if (!$("#result").classList.contains("on")) return; clearInterval(wait);
+      if (params.has("cardonly")) { const src = $("#cardimg").src; document.body.innerHTML = ""; document.body.style.cssText = "margin:0;display:block;overflow:hidden"; const im = new Image(); im.src = src; im.style.cssText = "display:block;width:100vw"; document.body.appendChild(im); }
+    }, 100);
   }
   if (params.has("debug")) window.NYANG_DEBUG = () => game;   // 검사용(?debug)
   window.addEventListener("DOMContentLoaded", boot);

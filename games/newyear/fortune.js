@@ -54,7 +54,8 @@
     const line = YEAR_LINE[z][Math.floor(r() * 2)];
     const color = COLORS[Math.floor(r() * COLORS.length)], num = 1 + Math.floor(r() * 9);
     // 재물 · 사랑 · 건강 중 가장 낮은 분야 = 조심(3개가 다 높으면 하나를 ★3으로 — 다 좋기만 하면 가짜 같음)
-    const weak = ["money", "love", "health"].reduce((a, b) => stars[b] < stars[a] ? b : a, "money");
+    const three = ["money", "love", "health"], low = Math.min(...three.map(k => stars[k]));
+    const mins = three.filter(k => stars[k] === low), weak = mins[Math.floor(r() * mins.length)];   // 같은 별이면 생일로 고름(재물 쏠림 막기)
     if (stars[weak] > 3) stars[weak] = 3;
     const caution = CAUTION[weak][Math.floor(r() * 3)];
     const goodMonth = 1 + Math.floor(r() * 12); let badMonth = 1 + Math.floor(r() * 12); if (badMonth === goodMonth) badMonth = badMonth % 12 + 1;
@@ -123,5 +124,5 @@
     skip.onclick = () => { birth = null; beep(880, .08); startGame(); };
   }
 
-  window.GAME.fortune = { compute, draw, setup, _zodiacOf: zodiacOf };
+  window.GAME.fortune = { compute, draw, setup, setBirth: (y, m, d) => { birth = { y, m, d }; }, _zodiacOf: zodiacOf };
 })();
