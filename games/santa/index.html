@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>산타냥 선물 오목 | 냥냥오목전쟁</title>
+<meta name="description" content="루돌프냥보다 먼저 선물상자 5개를 한 줄로! 30초 고양이 오목 미니게임">
+<meta property="og:title" content="산타냥 선물 오목 🎁">
+<meta property="og:description" content="30초 안에 루돌프냥을 이겨라! 냥냥오목전쟁 크리스마스 미니게임">
+<meta property="og:image" content="../../assets/knight.png">
+<link rel="stylesheet" href="../../engine/engine.css">
+</head>
+<body>
+<div id="app">
+  <canvas class="snow"></canvas>
+  <button id="soundbtn" class="sound">🔇 소리 끔</button>
+
+  <section id="start" class="screen">
+    <img id="logo" class="logo" alt="냥냥오목전쟁">
+    <div class="hero"><canvas id="hero"></canvas></div>
+    <h1 id="title" class="title"></h1>
+    <p id="sub" class="sub"></p>
+    <button id="startbtn" class="btn start-btn">시작!</button>
+  </section>
+
+  <section id="play" class="screen">
+    <div class="hud"><div class="timebar"><i id="timebar"></i></div><div id="timetxt" class="timetxt">30초</div></div>
+    <div id="turn" class="turn"></div>
+    <div class="boardwrap"><canvas id="board"></canvas></div>
+    <div class="vs"><span id="vs-me"></span><span id="vs-ai"></span></div>
+    <div class="playhero"><div id="bubble" class="bubble"></div><canvas id="hero2"></canvas></div>
+  </section>
+
+  <section id="result" class="screen">
+    <img id="cardimg" class="cardimg" alt="결과 카드">
+    <p id="promo" class="promo"></p>
+    <div class="result-btns">
+      <a id="store" class="btn store" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">구글 플레이에서 사전등록 ▶</a>
+      <button id="sharebtn" class="btn">결과 카드 저장 · 공유</button>
+      <button id="again" class="btn ghost">다시 하기</button>
+    </div>
+    <p id="foot" class="foot"></p>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script src="../../engine/site.js"></script>
+<script src="config.js"></script>
+<script src="../../engine/omok.js"></script>
+<script src="../../engine/engine.js"></script>
+</body>
+</html>

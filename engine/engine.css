@@ -1,0 +1,56 @@
+@font-face { font-family: "Pre"; src: url("../assets/f_pre.otf") format("opentype"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: "Pre", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #1c1020; color: #fff; overflow: hidden;
+  display: flex; justify-content: center; align-items: stretch;
+}
+#app {
+  position: relative; width: 100%; max-width: 480px; height: 100%;
+  background: var(--bg, #b3262b); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.screen { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; padding: 20px 18px; }
+.screen.on { display: flex; }
+.snow { position: absolute; inset: 0; pointer-events: none; }
+
+/* 시작 */
+.logo { width: 62%; margin-top: 2vh; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+.hero { position: relative; width: 70%; max-width: 320px; margin-top: 2vh; }
+.hero canvas { width: 100%; height: auto; display: block; }
+h1.title { font-size: clamp(30px, 9vw, 42px); text-align: center; margin-top: 1.5vh; text-shadow: 0 4px 0 rgba(0,0,0,.3); }
+p.sub { font-size: 17px; opacity: .95; text-align: center; margin-top: 8px; line-height: 1.4; }
+.btn {
+  border: 0; border-radius: 18px; font-family: inherit; cursor: pointer;
+  font-size: 22px; padding: 16px 0; width: 100%; max-width: 360px;
+  background: var(--accent, #ffd23f); color: #2a1440; box-shadow: 0 6px 0 rgba(0,0,0,.25);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.btn.ghost { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; font-size: 18px; padding: 12px 0; }
+.btn.store { background: #fff; color: var(--bg, #b3262b); }
+.start-btn { margin-top: auto; margin-bottom: 4vh; font-size: 28px; padding: 20px 0; }
+.sound { position: absolute; top: 14px; right: 14px; background: rgba(0,0,0,.25); color: #fff; border: 0; border-radius: 14px; font-size: 15px; padding: 8px 12px; font-family: inherit; z-index: 5; }
+
+/* 플레이 */
+.hud { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 44px; }
+.timebar { flex: 1; height: 18px; background: rgba(0,0,0,.25); border-radius: 9px; overflow: hidden; }
+.timebar > i { display: block; height: 100%; width: 100%; background: var(--accent, #ffd23f); transition: width .1s linear; }
+.timetxt { font-size: 22px; width: 54px; text-align: right; }
+.turn { margin-top: 12px; font-size: 20px; height: 26px; text-align: center; }
+.boardwrap { width: 100%; margin-top: 10px; display: flex; justify-content: center; }
+#board { width: 100%; max-width: 440px; aspect-ratio: 1; touch-action: manipulation; }
+.vs { display: flex; justify-content: space-between; width: 100%; margin-top: 14px; font-size: 17px; opacity: .95; }
+.toast { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) scale(.6); opacity: 0;
+  font-size: 46px; color: #2a1440; background: var(--accent, #ffd23f); padding: 14px 26px; border-radius: 20px; transition: all .25s; pointer-events: none; white-space: nowrap; }
+.toast.on { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+/* 결과 */
+.cardimg { width: 86%; max-width: 380px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.35); margin-top: 1vh; }
+.promo { font-size: 20px; margin-top: 2vh; text-align: center; }
+.result-btns { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 1.5vh; }
+.foot { margin-top: auto; font-size: 12px; opacity: .7; padding-top: 8px; text-align: center; }
+.playhero { margin-top: auto; width: 46%; max-width: 220px; position: relative; display: flex; flex-direction: column; align-items: center; }
+.playhero canvas { width: 100%; height: auto; }
+.bubble { background: #fff; color: #2a1440; font-size: 17px; padding: 8px 14px; border-radius: 16px; margin-bottom: 4px; white-space: nowrap; position: relative; }
+.bubble:after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
