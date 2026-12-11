@@ -8,8 +8,8 @@ window.GAME = {
   aiBlockRate: 0.25,         // 열린 셋을 막을 확률(낮을수록 쉬움)
   aiFourRate: 0.7,           // 다섯 직전(넷)을 막을 확률 — 12-11 모의 2,000판: 이김 약 75% · 이긴 판 수 중간값 7
   snow: true,
-  hat: "santa",              // 임시 도형 모자(그림 오면 art.hero만 바꾸고 hat: "none")
-  art: { hero: "assets/knight.png" },
+  hat: "none",               // 12-11 산타 기사냥 원화(코스튬) 사용 → 도형 모자 안 씀
+  art: { hero: "assets/santa_knight.png", win: "assets/santa_knight_cheer.png" },
   stones: { player: "gift", ai: "bell" },
   colors: { bg: "#b3262b", accent: "#ffd23f", board: "#f7e6c4", line: "#c9a46a", cardTop: "#c22f33", cardBottom: "#6e1018" },
   text: {

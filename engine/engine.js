@@ -24,8 +24,9 @@
     },
     none() {},
   };
-  function drawHero(ctx, w) {
-    if (IMG.hero) ctx.drawImage(IMG.hero, 0, 0, w, w * IMG.hero.height / IMG.hero.width);
+  function drawHero(ctx, w, key) {
+    const im = IMG[key] || IMG.hero;
+    if (im) ctx.drawImage(im, 0, 0, w, w * im.height / im.width);
     else { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(w / 2, w / 2, w * .35, 0, 7); ctx.fill(); }
     (HATS[CFG.hat] || HATS.none)(ctx, w);
   }
@@ -133,7 +134,7 @@
     ctx.fillStyle = C.accent; ctx.font = "64px Pre"; ctx.fillText(CFG.card.header, 540, 46);
     ctx.fillStyle = "#fff"; ctx.font = "40px Pre"; ctx.fillText(CFG.title, 540, 128);
     // 기사냥
-    ctx.save(); ctx.translate(540 - 220, 232); drawHero(ctx, 440); ctx.restore();
+    ctx.save(); ctx.translate(540 - 220, 232); drawHero(ctx, 440, R.kind === "win" ? "win" : "hero"); ctx.restore();
     // 말풍선
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(110, 690, 860, 120, 40); ctx.fill();
     ctx.beginPath(); ctx.moveTo(500, 690); ctx.lineTo(540, 650); ctx.lineTo(580, 690); ctx.fill();
@@ -184,7 +185,7 @@
     $("#promo").textContent = `진짜 전쟁은 ${SITE.game}에서!`;
     $("#store").href = storeHref();
     $("#foot").textContent = `${SITE.studio} · ${SITE.game} — 1월 1일 출시 · 구글 플레이 사전등록 중`;
-    await Promise.all([loadImg("hero", CFG.art.hero), loadImg("logo", "assets/logo.png")]);
+    await Promise.all([loadImg("hero", CFG.art.hero), CFG.art.win ? loadImg("win", CFG.art.win) : null, loadImg("logo", "assets/logo.png")]);
     if (IMG.logo) $("#logo").src = IMG.logo.src;
     for (const id of ["#hero", "#hero2"]) { const hc = $(id); if (!hc) continue; hc.width = 480; hc.height = 480; drawHero(hc.getContext("2d"), 480); }
     document.querySelectorAll(".snow").forEach(snow);
