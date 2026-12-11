@@ -2,7 +2,7 @@
 window.GAME = {
   id: "newyear",
   title: "2027 새해 운세 오목",
-  subtitle: "양 돌 5개를 한 줄로! 이기면 2027 고양이 운세가 나와요 (30초)",
+  subtitle: "양 5마리를 한 줄로! 이기면 행운 별이 올라가요 (30초)",
   board: 9,
   timeLimit: 30,
   aiBlockRate: 0.25,

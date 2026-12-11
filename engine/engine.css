@@ -54,3 +54,15 @@ p.sub { font-size: 17px; opacity: .95; text-align: center; margin-top: 8px; line
 .playhero canvas { width: 100%; height: auto; }
 .bubble { background: #fff; color: #2a1440; font-size: 17px; padding: 8px 14px; border-radius: 16px; margin-bottom: 4px; white-space: nowrap; position: relative; }
 .bubble:after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+
+/* 운세 게임: 생일 고르기 */
+.birth { width: 100%; max-width: 360px; margin-top: 1.6vh; background: rgba(0,0,0,.22); border-radius: 18px; padding: 12px 12px 10px; text-align: center; }
+.birth-q { font-size: 16px; }
+.birth-q b { color: var(--accent, #ffd23f); font-weight: normal; }
+.birth-row { display: flex; gap: 6px; margin-top: 8px; }
+.birth-row select { flex: 1; min-width: 0; font-family: inherit; font-size: 17px; padding: 10px 4px; border: 0; border-radius: 12px; background: #fff; color: #2a1440; text-align: center; }
+.birth-row select:first-child { flex: 1.5; }
+.birth-note { font-size: 12px; opacity: .75; margin-top: 7px; }
+.skip { background: none; border: 0; color: #fff; opacity: .8; font-family: inherit; font-size: 15px; text-decoration: underline; margin-top: -2.4vh; margin-bottom: 2.4vh; cursor: pointer; }
+.has-birth .hero { width: 48%; margin-top: 1vh; }
+.has-birth .start-btn { margin-bottom: 3vh; }

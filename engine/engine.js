@@ -112,6 +112,7 @@
     if (kind === "win") title = (CFG.titles.find(t => moves <= t.maxMoves) || CFG.titles[CFG.titles.length - 1]).text;
     else title = CFG.otherTitles[kind];
     lastResult = { live: true, kind, moves, used, title, line: pick(CFG.lines[kind] || CFG.lines.lose) };
+    if (CFG.fortune) lastResult.fortune = CFG.fortune.compute(lastResult);   // 운세 게임: 생일 넣었을 때만
     busy = true;
     if (kind === "win") { SFX.win(); toast(CFG.text.winToast, 1100); }
     else { SFX.lose(); toast(CFG.text[kind + "Toast"] || CFG.text.loseToast, 1100); }
@@ -132,6 +133,8 @@
     if (CFG.snow || CFG.cardDots) { ctx.fillStyle = CFG.cardDots || "rgba(255,255,255,.55)"; for (let i = 0; i < 70; i++) { ctx.beginPath(); ctx.arc((i * 337) % 1080, (i * 571) % 1350, 3 + (i % 4) * 2, 0, 7); ctx.fill(); } }
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     ctx.fillStyle = C.accent; ctx.font = "64px Pre"; ctx.fillText(CFG.card.header, 540, 46);
+    if (R.fortune) CFG.fortune.draw(ctx, R, { drawHero, wrapText, C });
+    else {
     ctx.fillStyle = "#fff"; ctx.font = "40px Pre"; ctx.fillText(CFG.title, 540, 128);
     // 기사냥
     ctx.save(); ctx.translate(540 - 220, 232); drawHero(ctx, 440, R.kind === "win" ? "win" : "hero"); ctx.restore();
@@ -145,6 +148,7 @@
     ctx.font = "40px Pre"; ctx.fillStyle = "rgba(255,255,255,.9)";
     const rec = R.kind === "win" ? CFG.card.winRecord.replace("{moves}", R.moves).replace("{sec}", R.used.toFixed(1)) : CFG.card.otherRecord;
     ctx.fillText(rec, 540, 1090);
+    }
     // 아래 띠
     ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fillRect(0, 1180, 1080, 170);
     ctx.fillStyle = "#fff"; ctx.font = "40px Pre"; ctx.fillText(`구글 플레이에서 「${SITE.game}」 검색`, 540, 1210);
@@ -163,9 +167,10 @@
   async function share() {
     if (!cardBlob) return;
     const file = new File([cardBlob], `${CFG.id}_결과.png`, { type: "image/png" });
-    const text = `${CFG.title} — 「${lastResult.title}」! 너도 해 봐 👉 ${location.origin}${location.pathname}`;
+    const text = (lastResult.fortune && lastResult.fortune.shareText) || `${CFG.title} — 「${lastResult.title}」!`;
+    const full = `${text} 너도 해 봐 👉 ${location.origin}${location.pathname}`;
     try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: full }); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
     const a = document.createElement("a"); a.href = URL.createObjectURL(cardBlob); a.download = file.name; a.click();
     toast("이미지 저장!", 900);
@@ -198,6 +203,7 @@
       const s = document.createElement("script"); s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
       s.setAttribute("data-cf-beacon", JSON.stringify({ token: SITE.cfBeaconToken })); document.head.appendChild(s);
     }
+    if (CFG.fortune) CFG.fortune.setup({ $, startGame, toast, beep });
     show("start");
   }
   if (params.has("debug")) window.NYANG_DEBUG = () => game;   // 검사용(?debug)
