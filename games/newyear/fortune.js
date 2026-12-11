@@ -24,6 +24,12 @@
     { key: "health", icon: "💪", name: "건강" },
     { key: "luck", icon: "🍀", name: "행운" },
   ];
+  // 조심 한마디 — 별이 가장 낮은 분야(재물 · 사랑 · 건강 중)에 붙음, 나쁜 말 대신 「이렇게 하면 괜찮다」
+  const CAUTION = {
+    money: ["충동구매 조심, 장바구니는 하루 재워 두라냥", "빌려준 츄르는 돌아오기 어렵다냥, 큰돈 거래 조심", "작은 지출이 새는 해, 가계부를 써 보라냥"],
+    love: ["말 한마디 조심, 서운하면 츄르로 화해하라냥", "오해가 생기기 쉬운 달, 먼저 연락하라냥", "질투는 금물, 꼬리를 낮추면 풀린다냥"],
+    health: ["밤샘 조심, 낮잠도 실력이다냥", "허리 조심! 기지개를 자주 켜라냥", "과식 주의, 간식은 반만 먹으라냥"],
+  };
   const COLORS = ["빨강", "주황", "노랑", "연두", "초록", "하늘", "파랑", "보라", "분홍", "금색", "은색", "하양"];
 
   let birth = null;   // { y, m, d } — 메모리에만
@@ -47,7 +53,12 @@
     stars.luck = Math.min(5, Math.max(2, stars.luck - 1) + (R.kind === "win" ? (R.moves <= 7 ? 2 : 1) : 0));   // 오목 보너스
     const line = YEAR_LINE[z][Math.floor(r() * 2)];
     const color = COLORS[Math.floor(r() * COLORS.length)], num = 1 + Math.floor(r() * 9);
-    return { zodiac: z, stars, line, color, num, shareText: `${z}띠냥의 2027 운세 「${line}」` };
+    // 재물 · 사랑 · 건강 중 가장 낮은 분야 = 조심(3개가 다 높으면 하나를 ★3으로 — 다 좋기만 하면 가짜 같음)
+    const weak = ["money", "love", "health"].reduce((a, b) => stars[b] < stars[a] ? b : a, "money");
+    if (stars[weak] > 3) stars[weak] = 3;
+    const caution = CAUTION[weak][Math.floor(r() * 3)];
+    const goodMonth = 1 + Math.floor(r() * 12); let badMonth = 1 + Math.floor(r() * 12); if (badMonth === goodMonth) badMonth = badMonth % 12 + 1;
+    return { zodiac: z, stars, line, color, num, weak, caution, goodMonth, badMonth, shareText: `${z}띠냥의 2027 운세 「${line}」` };
   }
 
   function starStr(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
@@ -66,21 +77,26 @@
     ctx.textBaseline = "top";
     // 별점 2×2
     KINDS.forEach((k, i) => {
-      const x0 = i % 2 ? 580 : 120, yy = 745 + Math.floor(i / 2) * 72;
+      const x0 = i % 2 ? 580 : 120, yy = 735 + Math.floor(i / 2) * 64;
       ctx.textAlign = "left";
       ctx.fillStyle = "#fff"; ctx.font = "40px Pre"; ctx.fillText(`${k.icon} ${k.name}`, x0, yy);
       ctx.fillStyle = C.accent; ctx.font = "42px Pre"; ctx.fillText(starStr(F.stars[k.key]), x0 + 160, yy - 2);
       ctx.textAlign = "center";
     });
-    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = "36px Pre";
-    ctx.fillText(`행운의 색 ${F.color} · 행운의 숫자 ${F.num}`, 540, 900);
+    // 조심 한마디
+    const wk = KINDS.find(k => k.key === F.weak);
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.roundRect(90, 864, 900, 104, 22); ctx.fill();
+    ctx.fillStyle = "#ffc46b"; ctx.font = "30px Pre"; ctx.fillText(`⚠ 올해 조심할 것 · ${wk.icon} ${wk.name} (${F.badMonth}월)`, 540, 876);
+    ctx.fillStyle = "#fff"; ctx.font = "32px Pre"; ctx.fillText(F.caution, 540, 922);
+    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = "30px Pre";
+    ctx.fillText(`행운의 색 ${F.color} · 행운의 숫자 ${F.num} · 좋은 달 ${F.goodMonth}월`, 540, 982);
     // 오목 칭호 · 기록
-    ctx.fillStyle = C.accent; ctx.font = "34px Pre"; ctx.fillText("오목 칭호", 540, 970);
-    ctx.fillStyle = "#fff"; ctx.font = "60px Pre"; ctx.fillText(R.title, 540, 1012);
-    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "30px Pre";
+    ctx.fillStyle = C.accent; ctx.font = "26px Pre"; ctx.fillText("오목 칭호", 540, 1028);
+    ctx.fillStyle = "#fff"; ctx.font = "48px Pre"; ctx.fillText(R.title, 540, 1057);
+    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "26px Pre";
     const rec = R.kind === "win" ? `${R.moves}수 · ${R.used.toFixed(1)}초 만에 승리 · 행운 별 +${R.moves <= 7 ? 2 : 1}` : "오목에서 이기면 행운 별이 올라가요";
-    ctx.fillText(rec, 540, 1090);
-    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "24px Pre"; ctx.fillText("※ 재미로 보는 운세예요", 540, 1140);
+    ctx.fillText(rec, 540, 1112);
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "22px Pre"; ctx.fillText("※ 재미로 보는 운세예요", 540, 1148);
   }
 
   // 시작 화면: 생일 고르기(건너뛰기 가능)
